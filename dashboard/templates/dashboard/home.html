@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supply Chain Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            display: inline-block;
+            border-radius: 8px;
+            width: 200px;
+            text-align: center;
+        }
+        .charts {
+            margin-top: 40px;
+            display: flex;
+            gap: 40px;
+        }
+        canvas {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Supply Chain Dashboard</h1>
+
+<div class="card">
+    <h3>Total Products</h3>
+    <h2>{{ product_count }}</h2>
+</div>
+
+<div class="card">
+    <h3>Total Orders</h3>
+    <h2>{{ order_count }}</h2>
+</div>
+
+<div class="card">
+    <h3>Total Shipments</h3>
+    <h2>{{ shipment_count }}</h2>
+</div>
+
+<div class="charts">
+    <div>
+        <h3>Orders by Status</h3>
+        <canvas id="orderStatusChart"></canvas>
+    </div>
+
+    <div>
+        <h3>Products by Category</h3>
+        <canvas id="productCategoryChart"></canvas>
+    </div>
+</div>
+
+<script>
+    // Pie Chart - Orders by Status
+    new Chart(document.getElementById('orderStatusChart'), {
+        type: 'pie',
+        data: {
+            labels: {{ order_status_labels|safe }},
+            datasets: [{
+                data: {{ order_status_data|safe }},
+            }]
+        }
+    });
+
+    // Bar Chart - Products by Category
+    new Chart(document.getElementById('productCategoryChart'), {
+        type: 'bar',
+        data: {
+            labels: {{ product_category_labels|safe }},
+            datasets: [{
+                label: 'Products',
+                data: {{ product_category_data|safe }},
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
